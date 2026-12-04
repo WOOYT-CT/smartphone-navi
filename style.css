@@ -35,12 +35,30 @@ header {
     padding: 20px 40px;
 }
 
-/* ロゴと文字サイズ変更ボタンの配置 */
+/* ロゴ・卒業制作紹介・文字サイズ変更の配置 */
 .header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+}
+
+/* 卒業制作の紹介 */
+.header-intro {
+    flex: 1;
+    min-width: 0;
+    padding: 0 20px;
+    text-align: center;
+}
+.header-intro p{
+    color: #ffffff;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.header-intro p + p {
+    margin-top: 6px;
 }
 
 /*　サイトロゴ */
@@ -158,20 +176,59 @@ p,nav a,.font-controls span {
         padding: 16px 12px;
     }
 
+    /* ロゴ・紹介文・文字サイズ変更を縦に配置 */
     .header-top {
         flex-direction: column;
         align-items: center;
+        gap: 12px;
     }
 
+    .site-logo {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .logo-image {
+        width: 260px;
+        max-width: 100%;
+    }
+
+    /* 卒業制作の紹介 */
+    .header-intro {
+        width: 100%;
+        padding: 4px 12px;
+        text-align: center;
+    }
+
+    .header-intro p {
+        font-size: 0.85rem;
+        line-height: 1.7;
+    }
+
+    /* 文字サイズ変更 */
+.font-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 10px;
+    margin-bottom: 8px;
+}
+
+    /* ナビゲーション：3列で配置（5項目目まで2段にする） */
     .main-nav {
-        gap: 5px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
         padding: 12px 0;
     }
 
     .nav-link {
-        padding: 12px 2px;
+        padding: 12px 4px;
         gap: 6px;
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         text-align: center;
         overflow-wrap: anywhere;
     }
@@ -181,16 +238,10 @@ p,nav a,.font-controls span {
     }
 }
 
-@media (max-width: 380px) {
-    .main-nav {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
 /*　サイトロゴの画像 */
 .logo-image {
     display: block;
-    width: 300px;
+    width: 320px;
     max-width: 100%;
     height: auto;
 }
@@ -1127,7 +1178,7 @@ p,nav a,.font-controls span {
 .site-footer {
     background-color: #25483d;
     color: #ffffff;
-    padding: 24px 30px 20px;
+    padding: 30px 30px 20px;
     text-align: left;
 }
 
@@ -1137,47 +1188,29 @@ p,nav a,.font-controls span {
     margin: 0 auto;
 }
 
-/* 左右2カラムの配置 */
+/* 左右レイアウト */
 .footer-main {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 100px;
-    padding-bottom: 28px;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    padding-bottom: 30px;
 }
 
-/* サイト紹介 */
+/* ロゴエリア */
 .footer-about {
+    display: flex;
+    align-items: center;
     min-width: 0;
 }
 
 /* ロゴ */
 .footer-logo {
     display: block;
-    width: 220px;
+    width: 360px;
     max-width: 100%;
     height: auto;
-    margin: -15px 0 -5px;
-}
-
-/* 卒業制作の紹介 */
-.footer-project {
-    width: 100%;
-    max-width: 560px;
-    text-align: left;
-}
-
-.footer-project p {
-    font-size: 0.95rem;
-    line-height: 1.7;
-    font-weight: normal;
     margin: 0;
-    text-wrap: pretty;
-}
-
-/* 段落の間隔 */
-.footer-project p + p {
-    margin-top: 8px;
 }
 
 /* ページ案内 */
@@ -1187,110 +1220,103 @@ p,nav a,.font-controls span {
 }
 
 .footer-nav h2 {
-    font-size: 1.2rem;
-    margin: 0 0 12px;
+    font-size: 1.25rem;
+    margin: 0 0 18px;
     color: #ffffff;
 }
 
-/* ナビゲーションの配置 */
+/* ナビゲーション */
 .footer-nav ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 20px;
-    list-style-position: inside;
-    list-style-type: disc;
+    gap: 10px 30px;
     margin: 0;
     padding: 0;
 }
 
 .footer-nav li {
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.8;
     list-style: none;
 }
 
-/* ナビゲーションのマーク */
 .footer-nav li::before {
     content: "•";
-    margin-right: 6px;
+    margin-right: 8px;
 }
 
 .footer-nav a {
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 1rem;
 }
 
 .footer-nav a:hover {
     text-decoration: underline;
 }
 
-/* キーボード操作時 */
 .footer-nav a:focus-visible {
     outline: 2px solid #f39a3c;
     outline-offset: 4px;
 }
 
-/* フッター下部 */
+/* 下部の注意事項・コピーライト */
 .footer-bottom {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.3);
-    padding-top: 22px;
+    padding-top: 20px;
     text-align: center;
 }
 
-/* 注意事項 */
 .footer-bottom .footer-note {
     font-size: 0.85rem;
     line-height: 1.7;
-    font-weight: normal;
     margin: 0;
-    padding: 0;
-    border: none;
 }
 
-/* コピーライト */
 .footer-copyright {
     font-size: 0.85rem;
-    font-weight: normal;
     margin: 0;
 }
 
-
 /* ========================================
-   フッター・スマートフォン表示
+   スマートフォン表示
 ======================================== */
 
 @media screen and (max-width: 768px) {
 
     .site-footer {
-        padding: 20px 20px 18px;
+        padding: 24px 20px 18px;
     }
 
     .footer-main {
         grid-template-columns: 1fr;
         gap: 24px;
-        padding-bottom: 20px;
+        padding-bottom: 24px;
+    }
+
+    .footer-about {
+        justify-content: center;
     }
 
     .footer-logo {
-        width: 200px;
+        width: 260px;
     }
 
     .footer-nav h2 {
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
 
     .footer-nav ul {
-        gap: 6px 12px;
+        gap: 8px 15px;
     }
 
     .footer-bottom {
         padding-top: 16px;
-        gap: 12px;
+        gap: 10px;
     }
 }
 
@@ -1372,3 +1398,4 @@ p,nav a,.font-controls span {
         height: 52px;
     }
 }
+
